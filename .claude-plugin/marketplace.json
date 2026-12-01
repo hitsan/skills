@@ -1,0 +1,7 @@
+{
+  "name": "hitsan",
+  "owner": { "name": "hitsan" },
+  "plugins": [
+    { "name": "autoloop", "source": "./plugins/autoloop", "description": "要求→デモ→SPEC/BACKLOG→並列実装ループ→レビュー→振り返り" }
+  ]
+}
