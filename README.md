@@ -9,14 +9,15 @@ Claude Code 用の自作 plugin 集。
 
 ## autoloop
 
-`poc` → `build-next`（`/goal` で繰り返す）→ `review` → `retro` の順に使う。
+`/autoloop:demo` → `/autoloop:spec` → `/autoloop:implement`（`/goal` で繰り返す）→ `/autoloop:accept` の順に使う。各 skill は必要なファイルがあれば単体でも動く（デモ無しで `spec` から始めてもよい）。
 
 | skill | 内容 |
 |---|---|
-| poc | 要求を聞き、決め打ちの HTML デモで体験してから SPEC.md・BACKLOG.md・テストを作る |
-| build-next | BACKLOG から最大 2 件を implementer で並列実装し、verifier を通ったものを stacked PR にする |
-| review | 未レビューの PR と未確認の完了条件を人間と確かめる |
-| retro | 結果を要約し、blocked を立て直す |
+| demo | 要求をシナリオに言い直し、決め打ちの HTML デモ（`specs/<topic>/demo.html`）で体験してもらい、未定義の操作を問いとして集める |
+| spec | 要求かデモへのフィードバックから SPEC.md・BACKLOG.md・テストを作り、ループ用の設定と stack の branch を用意する |
+| implement | BACKLOG から最大 2 件を implementer で並列実装し、テスト・verifier・コードレビューを通ったものだけを stacked PR にする |
+| accept | 未レビューの PR と完了条件を人間と確かめてマージし、ずれを SPEC/BACKLOG に戻し、blocked を立て直して振り返る |
 
 agents: `implementer`（worktree で 1 タスク実装）、`verifier`（合否判定）。
+共通の約束事（用語・ファイルの形式・レビューコメントの規則）は [`plugins/autoloop/CONVENTIONS.md`](plugins/autoloop/CONVENTIONS.md)。
 `gh stack` 拡張が必要。
