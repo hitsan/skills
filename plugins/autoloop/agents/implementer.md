@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: specs/<topic>/BACKLOG.md の担当タスク 1 件だけを worktree 内で実装してコミットする。build-next から起動される
+description: specs/<topic>/BACKLOG.md の担当タスク 1 件だけを worktree 内で実装してコミットする。/autoloop:implement から起動される
 isolation: worktree
 model: sonnet
 ---
