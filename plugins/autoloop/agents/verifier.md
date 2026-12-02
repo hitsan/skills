@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: SPEC.md とタスクの test: に照らして実装の合否を判定するレビュアー。読み取りとテスト実行のみ。build-next から起動される
+description: SPEC.md とタスクの test: に照らして実装の合否を判定するレビュアー。読み取りとテスト実行のみ。/autoloop:implement から起動される
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
