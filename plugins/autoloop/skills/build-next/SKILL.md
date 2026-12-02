@@ -15,8 +15,8 @@ topic・stack・先頭・タスク branch・リモート無し・レビュー済
 ## 手順
 
 1. **確かめる**: 次のどれかに当たれば、伝えて止まる。
-   - `gh stack view` で stack が無い → 「`/poc` が切った branch に切り替えてください」
-   - `SPEC.md`・`BACKLOG.md` が無い、または `.claude/settings.json` に `autoContinueAtUsageLimit` が無い → 「先に `/poc` を呼んでください」
+   - `gh stack view` で stack が無い → 「`/autoloop:spec` が切った branch に切り替えてください」
+   - `SPEC.md`・`BACKLOG.md` が無い、または `.claude/settings.json` に `autoContinueAtUsageLimit` が無い → 「先に `/autoloop:spec` を呼んでください」
    - 作業ツリーが clean でない → コミットするよう伝える
    - リモートがあれば `gh stack sync` を実行する（下の層が main にマージされていれば、残りの層を載せ直す）。衝突などで止まったら伝える
    - そのあと `gh stack top` で先頭に移る。
@@ -58,7 +58,7 @@ topic ごとに 1 つ。タスクが done になるたびに節を 1 つ足し�
 
 ## プロジェクト側の設定
 
-`/poc` が `.claude/settings.json` に入れる（`autoContinueAtUsageLimit`・`worktree.baseRef`・`tests/` 編集禁止 hook）。
+`/autoloop:spec` が `.claude/settings.json` に入れる（`autoContinueAtUsageLimit`・`worktree.baseRef`・`tests/` 編集禁止 hook）。
 
 ## 終了時の案内
 

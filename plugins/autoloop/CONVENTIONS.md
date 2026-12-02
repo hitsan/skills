@@ -6,7 +6,7 @@ autoloop の各 skill（`/autoloop:demo`・`/autoloop:spec`・`/autoloop:impleme
 
 - **topic**: 機能の名前。英小文字とハイフンで 1〜3 語。成果物は `specs/<topic>/` に置く。以下、skill の中の `SPEC.md`・`BACKLOG.md`・`REVIEW.md`・`demo.html` はこのディレクトリのものを指す。
   - stack の branch にいれば、branch 名から `feature/`・`fix/` と `-t<n>-<slug>` を除いたもの。
-  - `main` にいれば、`specs/*/SPEC.md` の「目的」を一覧にして人間に選んでもらう（新しい要求なら新しい topic を決める）。
+  - `main` にいれば、`specs/*/SPEC.md` の「目的」を読み、該当する機能があればその topic を使う。決めきれなければ一覧にして人間に選んでもらう。新しい要求なら、作るものから新しい topic を決める。
 - **stack**: `gh stack` で管理する branch の積み重ね。一番下は `feature/<topic>`（バグ修正なら `fix/<topic>`）で、その上にタスクごとの層を積む。1 層 = 1 PR。trunk は `main`。
 - **先頭**: stack の一番上の branch。テストと verifier はここで実行する。
 - **タスク branch**: `<一番下の branch>-t<n>-<slug>`。`<n>` はタスク ID の数字、`<slug>` はやることを英小文字とハイフンで 1〜3 語。
