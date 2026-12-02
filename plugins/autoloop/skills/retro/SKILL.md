@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ループとレビューの結果を振り返り、残った問題を次のループに渡せる形にする。
 
-`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は `/build-next` の「用語」と同じ。`main` にいるときは `specs/*/` を一覧にして、人間に選んでもらう。
+`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>` は `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` の「用語」に従う。`main` にいるときは `specs/*/` を一覧にして、人間に選んでもらう。
 
 ## 手順
 

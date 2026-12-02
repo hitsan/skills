@@ -10,12 +10,7 @@ disable-model-invocation: true
 
 ## 用語
 
-- **stack**: `gh stack` で管理する branch の積み重ね。一番下は `/poc` が切った `feature/<topic>`（バグ修正なら `fix/<topic>`）で、その上にタスクごとの層を積む。1 層 = 1 PR。trunk は `main`。
-- **先頭**: stack の一番上の branch。テストと verifier はここで実行する。
-- **topic**: stack の branch 名から `feature/`・`fix/` と `-t<n>-<slug>` を除いたもの。以下の `SPEC.md`・`BACKLOG.md` は `specs/<topic>/` のものを指す。
-- **タスク branch**: `<一番下の branch>-t<n>-<slug>`。`<n>` はタスク ID の数字、`<slug>` はやることを英小文字とハイフンで 1〜3 語。
-- **レビュー**: 人間が PR に書くコメント。`OK` で始まればレビュー済み、`修正:` で始まれば修正の依頼。修正を直したら親が `対応: <修正コメントの URL>` とコメントする。最後のレビューコメント（`OK`・`修正:`・`対応:` で始まるもの）が `OK` なら、レビュー済みとする。自分の PR は GitHub の Approve ができないため、コメントで判断する。
-- **リモート無し**: `git remote` が空のとき。push も PR 作成もせず、stack はローカルだけで積む。PR の本文に書く内容は層のコミットの本文に書く。
+topic・stack・先頭・タスク branch・リモート無し・レビュー済みの意味は `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` に従う。
 
 ## 手順
 

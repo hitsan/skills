@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 ループで作られたものを、人間と一緒に確かめる。タスクごとの PR はループ中に人間が少しずつレビューしているので、ここでは残りだけを見る。テストが通っていても、体験がデモや SPEC とずれていないかはここで見る。判定するのは人間で、AI は動かして・見せて・ずれを整理する。
 
-PR のレビューはコメントで表す（`/build-next` と同じ）: `OK` で始まればレビュー済み、`修正:` で始まれば修正の依頼。
+PR のレビューの表し方は `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` の「レビューコメントの規則」に従う。
 
-`SPEC.md`・`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>`・stack・レビュー済みの意味は `/build-next` の「用語」と同じ。
+`SPEC.md`・`BACKLOG.md`・`REVIEW.md` は `specs/<topic>/` のものを指す。`<topic>`・stack・レビュー済みの意味は `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` に従う。
 
 ## 手順
 
@@ -28,7 +28,7 @@ PR のレビューはコメントで表す（`/build-next` と同じ）: `OK` �
    - 人間にも実際に触ってもらうよう促す。
 5. **表にする**：完了条件ごとに `OK` / `ずれ` / `未確認` と、ずれの中身を表で示し、人間に判定してもらう。
 6. **戻す**：ずれごとに直し方を提案し、OK をもらって反映する。
-   - 実装がずれている → BACKLOG.md の todo にタスクを足す（`test:` 付き。形式は `/poc` のタスク行のルールに従う）。
+   - 実装がずれている → BACKLOG.md の todo にタスクを足す（`test:` 付き。形式は `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` のタスク行のルールに従う）。
    - 要件のほうが違っていた → SPEC.md の完了条件を直し、必要なタスクを足す。
    - タスクを足したら `REVIEW.md` があれば消す（次のループのあとでレビューし直すため）。
 7. **記録**：タスクを足さずに終わったら、`REVIEW.md` に結果を書く（下の形式）。
@@ -37,18 +37,7 @@ PR のレビューはコメントで表す（`/build-next` と同じ）: `OK` �
 
 ## REVIEW.md の形式
 
-```markdown
-# REVIEW
-
-## <YYYY-MM-DD>
-- テスト: <通過件数 / 全件>
-- PR: <OK 件数 / 全件>。修正の依頼: <PR 番号と内容。無ければ省く>
-- OK: <完了条件>
-- 未確認: <完了条件と理由>
-- メモ: <人間のコメント。無ければ省く>
-```
-
-autoloop-nav はこのファイルがあるかどうかで、レビュー済みかを判断する。
+`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` に従う。
 
 ## ルール
 
