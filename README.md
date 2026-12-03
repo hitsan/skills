@@ -5,6 +5,7 @@ Claude Code 用の自作 plugin 集。
 ```
 /plugin marketplace add hitsan/skills
 /plugin install autoloop@hitsan
+/plugin install tdd@hitsan
 ```
 
 ## autoloop
@@ -21,3 +22,9 @@ Claude Code 用の自作 plugin 集。
 agents: `implementer`（worktree で 1 タスク実装）、`verifier`（合否判定）。
 共通の約束事（用語・ファイルの形式・レビューコメントの規則）は [`plugins/autoloop/CONVENTIONS.md`](plugins/autoloop/CONVENTIONS.md)。
 `gh stack` 拡張が必要。
+
+## tdd
+
+| skill | 内容 |
+|---|---|
+| tdd | t_wada スタイルの TDD サイクル（テストリスト→Red→Green→Refactor）の手順とルール。コードを書く・変更するときに自動で読み込まれる |
