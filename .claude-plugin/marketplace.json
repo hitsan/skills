@@ -4,6 +4,6 @@
   "plugins": [
     { "name": "autoloop", "source": "./plugins/autoloop", "description": "要求→デモ→SPEC/BACKLOG→並列実装ループ→レビュー→振り返り" },
     { "name": "tdd", "source": "./plugins/tdd", "description": "t_wada スタイルの TDD サイクル（テストリスト→Red→Green→Refactor）" },
-    { "name": "writing", "source": "./plugins/writing", "description": "他人が読む日本語の文章をhitsanの文体で書くためのルールと例" }
+    { "name": "writing", "source": "./plugins/writing", "description": "他人が読む日本語の文章やスライドをhitsanの構成と文体で書くためのルールと例" }
   ]
 }
