@@ -1,0 +1,105 @@
+<title>hitsan/skills の解説</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 読み手: このリポジトリを初めて見た開発者
+   疑問の順: 何のリポジトリか → 何が入っているか → 中心のautoloopはどう動くか → どう入れるか
+   図: プラグインの一覧表、autoloopの4段階とループ、implementの1ラウンドの関門
+   CSSはexplainerのexample.htmlを元に、段階と関門の部品を足した */
+:root{color-scheme:light;--bg:#fff0ea;--ink:#2a1410;--sub:#6e4d45;--rule:#ffd3c4;--acc:#d93a10;--acc2:#1d3a8a;--tint:#ffd2c2;--off:#ffe0d4}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+main{max-width:900px;margin:0 auto;padding-block:clamp(24px,4vw,48px);padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.3;margin:0 0 16px}
+h2{font-size:24px;line-height:1.4;margin:52px 0 12px;padding-top:18px;border-top:2px solid var(--acc)}
+h3{font-size:18px;margin:32px 0 8px}
+p{margin:0 0 12px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--off);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--off);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.7;margin:12px 0 16px}
+pre code{background:none;padding:0}
+.note{font-size:14px;color:var(--sub)}
+.fig{margin:16px 0 18px}
+.scroll{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--rule)}
+.cmp thead th{font-size:14px;color:var(--sub);border-bottom:2px solid var(--ink)}
+.cmp tbody th{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--off);color:var(--sub);margin-left:6px;white-space:nowrap}
+.auto{color:var(--acc);font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.stage{border:1px solid var(--rule);border-radius:8px;padding:12px;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:6px}
+.stage .cmd{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--acc);overflow-wrap:anywhere}
+.stage .out{color:var(--sub);font-size:13px;margin-top:auto}
+.stage.loop{border:2px solid var(--acc);background:var(--tint)}
+.who{font-size:12px;font-weight:700}
+.who.h{color:var(--acc2)}
+.who.a{color:var(--acc)}
+.back{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub)}
+.back .line{flex:1;border-top:2px dashed var(--rule)}
+.gates{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.gate{background:var(--off);border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.5}
+.gate b{display:block;font-size:15px}
+.gate.ok{background:var(--acc);color:var(--bg)}
+.arrow{color:var(--sub);align-self:center}
+.fail{font-size:14px;color:var(--sub);margin-top:8px}
+@media(max-width:700px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:8px 6px}}
+@media(max-width:420px){.stages{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main>
+<h1>hitsan/skills</h1>
+<p>Claude Codeに足す機能を、プラグインとして自作して集めたリポジトリです。リポジトリ自体がプラグインのマーケットプレイスになっているので、Claude Codeから必要なものだけを入れられます。</p>
+<p>このページでは、入っているプラグインを紹介したあと、いちばん大きいautoloopの動き方を説明します。最後にインストールの方法を書きます。</p>
+
+<h2>入っているプラグイン</h2>
+<p>プラグインごとに、Claudeに任せる作業の種類が違います。</p>
+<div class="fig scroll">
+<table class="cmp">
+<thead><tr><th>プラグイン</th><th>役割</th><th>使われ方</th></tr></thead>
+<tbody>
+<tr><th>autoloop</th><td>作りたいものを伝えてから、レビュー済みのPRがマージされるまでを進める</td><td>コマンドで呼ぶ</td></tr>
+<tr><th>tdd</th><td>コードを書くときに、テストを先に書くTDDのサイクルで進める</td><td class="auto">自動</td></tr>
+<tr><th>writing</th><td>PRの説明文やREADMEなど、他人が読む日本語を決まった文体で書く</td><td class="auto">自動</td></tr>
+<tr><th>explainer<span class="tag">作成中</span></th><td>何かを説明するページを、上から順に読める構成で作る</td><td class="auto">自動</td></tr>
+</tbody>
+</table>
+</div>
+<p>自動のものは、Claudeが作業の内容を見て自分で読み込みます。autoloopはどこで区切って人間が確かめるかが大事なので、人間がコマンドで1段階ずつ呼びます。</p>
+
+<h2>autoloopの動き方</h2>
+<p>autoloopは、要求を伝える段階からマージまでを4つのコマンドで進めます。3つ目のimplementをAIが繰り返し、人間はそのあいだにPRを少しずつレビューします。</p>
+<div class="fig">
+<div class="stages">
+<div class="stage"><span class="who h">人間が試す</span><span class="cmd">/autoloop:demo</span>決め打ちのHTMLデモで操作を体験し、決まっていない操作を洗い出す<span class="out">demo.html</span></div>
+<div class="stage"><span class="who a">AIが書く</span><span class="cmd">/autoloop:spec</span>完了条件、タスクの一覧、テストを作り、ループの準備をする<span class="out">SPEC.md、BACKLOG.md、テスト</span></div>
+<div class="stage loop"><span class="who a">AIが繰り返す ↻</span><span class="cmd">/autoloop:implement</span>タスクを2件ずつ並列で実装し、関門を通ったものをPRにする<span class="out">タスクごとのPR</span></div>
+<div class="stage"><span class="who h">人間が判定する</span><span class="cmd">/autoloop:accept</span>動かして確かめてマージし、ずれをBACKLOGに戻す<span class="out">マージ、振り返り</span></div>
+</div>
+<div class="back"><span>accept で見つかったずれ</span><span class="line"></span><span>implement に戻ってもう一度回す</span></div>
+</div>
+<p class="note">demoは省略して、specから始めることもできます。implementの繰り返しには、Claude Codeの<code>/goal</code>を使います。</p>
+
+<h3>implementの1ラウンド</h3>
+<p>implementを1回呼ぶと、1ラウンドだけ進んで止まります。実装した変更は、次の3つの関門をすべて通ったときだけPRになります。</p>
+<div class="fig">
+<div class="gates">
+<span class="gate"><b>implementer ×2</b>別々のworktreeで並列に実装</span><span class="arrow">→</span>
+<span class="gate"><b>テスト</b>プロジェクトのテスト</span><span class="arrow">→</span>
+<span class="gate"><b>verifier</b>SPECに照らした合否</span><span class="arrow">→</span>
+<span class="gate"><b>コードレビュー</b>バグやずれの指摘</span><span class="arrow">→</span>
+<span class="gate ok"><b>PR</b>stackに1層積む</span>
+</div>
+<p class="fail">どこかで落ちたら変更は取り込まず、BACKLOGにタスクを残して次のラウンドに回します。</p>
+</div>
+<p>PRは<code>gh stack</code>で1タスク1層に積むので、人間は小さな差分を順にレビューできます。PRに修正を頼むコメントを書くと、次のラウンドでその層が直ります。</p>
+
+<h2>インストール</h2>
+<p>マーケットプレイスを1回登録すれば、あとは使いたいプラグインだけを入れられます。</p>
+<pre><code>/plugin marketplace add hitsan/skills
+/plugin install autoloop@hitsan
+/plugin install tdd@hitsan
+/plugin install writing@hitsan</code></pre>
+<p class="note">autoloopを使うには、GitHub CLIの<code>gh stack</code>拡張も必要です。</p>
+</main>
