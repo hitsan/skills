@@ -1,5 +1,5 @@
 ---
-name: writing
+name: japanese
 description: PRの説明文やREADMEなど、他人が読む想定の日本語の文章を書く前に必ず使う。ターミナルでの返答とコミットメッセージには使わない。
 ---
 

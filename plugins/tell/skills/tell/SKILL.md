@@ -1,5 +1,5 @@
 ---
-name: explainer
+name: tell
 description: 何かを説明するartifact（解説・入門・仕組みの説明などのHTMLページ）を作るときに必ず使う。Artifactツールのquickstartより先に読む。ターミナルでの説明には使わない。
 ---
 
@@ -10,7 +10,7 @@ description: 何かを説明するartifact（解説・入門・仕組みの説�
 ## ほかの指針との関係
 
 - Artifactツールのquickstartが返すデザインの指針と食い違うときは、このskillに従う。特に、大きな図を1画面目に置くことと段組みにすることには従わない。
-- 文章はwriting skillのルールで書く。
+- 文章はjapanese skillのルールで書く。
 - ユーザーが見た目やデザインシステムを指定したときは、その指定に従う。
 
 ## 必ず守ること
