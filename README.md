@@ -6,8 +6,8 @@ Claude Code用の自作plugin集。
 /plugin marketplace add hitsan/skills
 /plugin install autoloop@hitsan
 /plugin install tdd@hitsan
-/plugin install writing@hitsan
-/plugin install explainer@hitsan
+/plugin install japanese@hitsan
+/plugin install tell@hitsan
 ```
 
 ## autoloop
@@ -31,14 +31,14 @@ agents: `implementer`（worktreeで1タスク実装）、`verifier`（合否判�
 |---|---|
 | tdd | t_wadaスタイルのTDDサイクル（テストリスト→Red→Green→Refactor）の手順とルール。コードを書く・変更するときに自動で読み込まれる |
 
-## writing
+## japanese
 
 | skill | 内容 |
 |---|---|
-| writing | 他人が読む日本語の文章（PRの説明文やREADMEなど）を書くときの文体のルールと例。ターミナルでの返答とコミットメッセージには使わない |
+| japanese | 他人が読む日本語の文章（PRの説明文やREADMEなど）を書くときの文体のルールと例。ターミナルでの返答とコミットメッセージには使わない |
 
-## explainer
+## tell
 
 | skill | 内容 |
 |---|---|
-| explainer | 何かを説明するartifact（HTMLページ）の構成・図・レイアウトのルールと例。ターミナルでの説明には使わない |
+| tell | 何かを説明するartifact（HTMLページ）の構成・図・レイアウトのルールと例。ターミナルでの説明には使わない |
