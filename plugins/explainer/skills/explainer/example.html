@@ -1,0 +1,120 @@
+<title>ローカルLLM入門</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — 上から順に読む入門の文書。文は短く、図で見せる
+   IDEA 読み手の疑問の順に答える。何か → 使う意味はあるか → 自分のPCで動くか → どう始めるか
+   PICTURE 節ごとに1つの図: 回答を作る場所、クラウドとの比較表、必要なメモリの棒、手順の流れ
+   COLOUR 珊瑚: 淡い珊瑚の地、焦げ茶の文字、朱のアクセント、区別用の藍
+   TYPE Noto Sans JP 700 + Noto Sans JP 400
+   LAYOUT 1段組み、本文幅は約40字。phoneでも同じ順番で縦に流す */
+:root{color-scheme:light;--bg:#fff0ea;--ink:#2a1410;--sub:#6e4d45;--rule:#ffd3c4;--acc:#d93a10;--acc2:#1d3a8a;--tint:#ffd2c2;--off:#ffe0d4}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+main{max-width:900px;margin:0 auto;padding-block:clamp(24px,4vw,48px);padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.3;margin:0 0 16px}
+h2{font-size:24px;line-height:1.4;margin:52px 0 12px;padding-top:18px;border-top:2px solid var(--acc)}
+p{margin:0 0 12px}
+ol{margin:0 0 12px;padding-left:1.4em}
+a{color:var(--acc)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--off);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--sub)}
+.next{color:var(--sub);border-left:3px solid var(--rule);padding-left:12px;margin-top:18px}
+.fig{margin:16px 0 18px}
+.lane{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.lane h3{font-size:14px;margin:0 0 8px;color:var(--sub)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.box{background:var(--off);border-radius:6px;padding:8px 12px;font-size:15px;line-height:1.5}
+.box.hl{background:var(--acc);color:var(--bg);font-weight:700}
+.arrow{color:var(--sub)}
+.scroll{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.cmp th,.cmp td{text-align:left;padding:10px;border-bottom:1px solid var(--rule)}
+.cmp thead th{font-size:14px;color:var(--sub);border-bottom:2px solid var(--ink)}
+.cmp tbody th{white-space:nowrap}
+.cmp td.win{background:var(--tint);font-weight:700}
+.mem{display:grid;gap:14px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start}
+.mrow b{white-space:nowrap}
+.track{display:flex;align-items:center;gap:8px}
+.bar{height:22px;background:var(--acc);border-radius:3px;flex:none}
+.gb{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow .sub{font-size:14px;color:var(--sub);margin-top:2px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6}
+.tool b{display:block;font-size:17px}
+.tool span{color:var(--sub)}
+.num{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--bg);color:var(--acc);font-weight:700;margin-right:6px;font-size:13px}
+.box .num{background:var(--acc);color:var(--bg)}
+@media(max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:8px 6px}.tools{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:6em minmax(0,1fr)}}
+</style>
+
+<main>
+<h1>ローカルLLM入門</h1>
+<p>ローカルLLMを使ってみようか考えている人に向けた説明です。次の3つの疑問に順に答えます。</p>
+<ol>
+<li><a href="#judge">自分が使う意味はあるか</a></li>
+<li><a href="#pc">自分のPCで動くか</a></li>
+<li><a href="#start">どうやって始めるか</a></li>
+</ol>
+
+<h2>ローカルLLMの仕組み</h2>
+<p>ローカルLLMは、言語モデルを自分のPCで動かす仕組みです。ChatGPTやClaudeとの違いは、回答を作る場所です。</p>
+<div class="fig">
+<div class="lane">
+<h3>ChatGPTやClaude</h3>
+<div class="flow"><span class="box">自分のPCで入力</span><span class="arrow">→</span><span class="box">インターネット</span><span class="arrow">→</span><span class="box hl">会社のサーバーで回答を作る</span></div>
+</div>
+<div class="lane">
+<h3>ローカルLLM</h3>
+<div class="flow"><span class="box">自分のPCで入力</span><span class="arrow">→</span><span class="box hl">自分のPCで回答を作る</span></div>
+</div>
+</div>
+<p>ローカルLLMでは、モデルのファイルを先に自分のPCへダウンロードしておきます。ファイルは数GBから数十GBあり、一度ダウンロードすれば繰り返し使えます。</p>
+<p class="next">回答を作る場所が変わると、データの扱いや費用、回答の質が変わります。</p>
+
+<h2 id="judge">使う意味があるかの判断</h2>
+<p>クラウドのサービスと比べると、次のように変わります。色の付いた方が有利です。</p>
+<div class="fig scroll">
+<table class="cmp">
+<thead><tr><th></th><th>クラウド</th><th>ローカル</th></tr></thead>
+<tbody>
+<tr><th>データ</th><td>会社に送る</td><td class="win">外に出ない</td></tr>
+<tr><th>オフライン</th><td>使えない</td><td class="win">使える</td></tr>
+<tr><th>費用</th><td>月額や従量課金</td><td class="win">電気代だけ</td></tr>
+<tr><th>回答の質</th><td class="win">高い</td><td>下がる</td></tr>
+<tr><th>速さ</th><td class="win">速い</td><td>PCの性能しだい</td></tr>
+<tr><th>手間</th><td class="win">ほぼない</td><td>モデルの選択や更新</td></tr>
+</tbody>
+</table>
+</div>
+<p>家庭用のPCで動くモデルは、クラウドの最上位のモデルより小さいです。そのため、長い推論やコーディングでは間違いが増えます。</p>
+<p>外に出せない資料の処理やオフラインでの作業には、ローカルLLMが向いています。回答の質や最新の情報が要るなら、クラウドのサービスを使います。用途が決まっていなくても、無料なので試すだけなら費用はかかりません。</p>
+<p class="next">使うと決めたら、自分のPCで動くかを確かめます。</p>
+
+<h2 id="pc">自分のPCで動くかの目安</h2>
+<p>動かしているあいだはモデル全体をメモリに読み込むので、動くかどうかは主にメモリの量で決まります。モデルが大きいほど回答の質は上がりますが、多くのメモリが要ります。</p>
+<div class="fig mem">
+<div class="mrow"><b>8B級</b><div><div class="track"><div class="bar" style="width:16%"></div><span class="gb">6〜8GB</span></div><div class="sub">普通のノートPC。簡単な要約や翻訳</div></div></div>
+<div class="mrow"><b>14B〜32B級</b><div><div class="track"><div class="bar" style="width:45%"></div><span class="gb">16〜24GB</span></div><div class="sub">ゲーミングPC、メモリの多いMac。日常的な質問やコードの下書き</div></div></div>
+<div class="mrow"><b>70B級以上</b><div><div class="track"><div class="bar" style="width:80%"></div><span class="gb">40GB以上</span></div><div class="sub">メモリが64GB以上のMac。より難しい質問</div></div></div>
+</div>
+<p class="note">8Bはパラメータが80億個という意味です。値は量子化という方法でモデルを圧縮した場合の目安です。メモリの量は、Windowsならタスクマネージャー、Macなら「このMacについて」で確かめられます。</p>
+<p>Apple SiliconのMacはメインメモリをそのままGPUで使えるので、メモリの量がそのまま目安になります。WindowsのPCでは、GPUに載っているメモリに収まると速く動きます。</p>
+<p class="next">迷ったら8B級から試します。多くのPCで動きます。</p>
+
+<h2 id="start">始めるまでの手順</h2>
+<p>モデルを動かすツールを1つ入れます。ツールはモデルのダウンロードから会話までをまとめて扱います。コマンドに慣れているならOllamaが、慣れていないならLM Studioが合っています。</p>
+<div class="fig tools">
+<div class="tool"><b>Ollama</b><span>コマンドで使う</span><br><code>ollama run &lt;モデル名&gt;</code></div>
+<div class="tool"><b>LM Studio</b><span>画面で操作する</span><br>モデルを検索して選ぶだけ</div>
+</div>
+<p>試す流れは次のとおりです。</p>
+<div class="fig flow">
+<span class="box"><span class="num">1</span>ツールを入れる</span><span class="arrow">→</span>
+<span class="box"><span class="num">2</span>8B級で普段の質問を試す</span><span class="arrow">→</span>
+<span class="box"><span class="num">3</span>不満があれば大きさを変える</span>
+</div>
+<p>最初に試す質問は、普段ChatGPTやClaudeに聞いている内容にします。同じ質問なら、回答の質と速さの差を比べられます。</p>
+</main>
