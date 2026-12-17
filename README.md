@@ -8,6 +8,7 @@ Claude Code用の自作plugin集。
 /plugin install tdd@hitsan
 /plugin install japanese@hitsan
 /plugin install tell@hitsan
+/plugin install coding@hitsan
 ```
 
 ## autoloop
@@ -42,3 +43,11 @@ agents: `implementer`（worktreeで1タスク実装）、`verifier`（合否判�
 | skill | 内容 |
 |---|---|
 | tell | 何かを説明するartifact（HTMLページ）の構成・図・レイアウトのルールと例。ターミナルでの説明には使わない |
+
+## coding
+
+| skill | 内容 |
+|---|---|
+| coding | 実装だけをSonnetに任せる手順。計画・指示・確認は会話中のモデルが行う。依頼に無いものは足さない。コードを書く・変更するときに自動で読み込まれる |
+
+agents: `coding`（Sonnetで1件を実装）。
