@@ -8,6 +8,7 @@ Claude Code用の自作plugin集。
 /plugin install tdd@hitsan
 /plugin install japanese@hitsan
 /plugin install tell@hitsan
+/plugin install coding@hitsan
 ```
 
 ## autoloop
@@ -29,7 +30,7 @@ agents: `implementer`（worktreeで1タスク実装）、`verifier`（合否判�
 
 | skill | 内容 |
 |---|---|
-| tdd | t_wadaスタイルのTDDサイクル（テストリスト→Red→Green→Refactor）の手順とルール。コードを書く・変更するときに自動で読み込まれる |
+| tdd | 振る舞いを決めて失敗する単体テストを書く手順とルール。実装は範囲に含まない。振る舞いが変わるコードを書く前に自動で読み込まれる |
 
 ## japanese
 
@@ -42,3 +43,11 @@ agents: `implementer`（worktreeで1タスク実装）、`verifier`（合否判�
 | skill | 内容 |
 |---|---|
 | tell | 何かを説明するartifact（HTMLページ）の構成・図・レイアウトのルールと例。ターミナルでの説明には使わない |
+
+## coding
+
+| skill | 内容 |
+|---|---|
+| coding | 実装だけをSonnetに任せる手順。計画・テスト・指示・確認は会話中のモデルが行う。依頼に無いものは足さない。コードを書く・変更するときに自動で読み込まれる |
+
+agents: `coding`（Sonnetで1件を実装）。
