@@ -9,6 +9,7 @@ Claude Code用の自作plugin集。
 /plugin install japanese@hitsan
 /plugin install tell@hitsan
 /plugin install coding@hitsan
+/plugin install preset@hitsan
 ```
 
 ## autoloop
@@ -51,3 +52,11 @@ agents: `implementer`（worktreeで1タスク実装）、`verifier`（合否判�
 | coding | 実装だけをSonnetに任せる手順。計画・テスト・指示・確認は会話中のモデルが行う。依頼に無いものは足さない。コードを書く・変更するときに自動で読み込まれる |
 
 agents: `coding`（Sonnetで1件を実装）。
+
+## preset
+
+| skill | 内容 |
+|---|---|
+| preset | 用途ごとに決めたpluginの組み合わせを、今いるリポジトリのlocalスコープに入れる。外すことと一覧の表示もできる。「インフラ用のプラグイン入れて」のように頼むと読み込まれる |
+
+組み合わせは[`SKILL.md`](plugins/preset/skills/preset/SKILL.md)の表で管理する。

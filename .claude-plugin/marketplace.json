@@ -6,6 +6,7 @@
     { "name": "tdd", "source": "./plugins/tdd", "description": "実装の前に振る舞いを決めて、失敗する単体テストを書く" },
     { "name": "japanese", "source": "./plugins/japanese", "description": "他人が読む日本語の文章をhitsanの文体で書くためのルールと例" },
     { "name": "tell", "source": "./plugins/tell", "description": "何かを説明するartifactを、上から順に読んで理解できる構成・図・レイアウトで作るためのルールと例" },
-    { "name": "coding", "source": "./plugins/coding", "description": "計画・テスト・指示・確認は親が行い、実装は Sonnet の coding エージェントが頼まれた分だけ書く" }
+    { "name": "coding", "source": "./plugins/coding", "description": "計画・テスト・指示・確認は親が行い、実装は Sonnet の coding エージェントが頼まれた分だけ書く" },
+    { "name": "preset", "source": "./plugins/preset", "description": "用途ごとに決めたpluginの組み合わせを、今いるリポジトリだけに入れる" }
   ]
 }
